@@ -2,6 +2,16 @@
 
 一款给 **Minecraft 1.21.1 / NeoForge** 的 **Mekanism 10.7.x** 扩展模组：让整合包作者在编写 Mekanism 配方时，可以可选地声明这条配方所需的**最低机器等级**；并配套 JEI 等级标签与「增压升级」，让不同等级的机器按配方要求分工。
 
+## 特点
+
+- **高度可配置**：增压升级的注册开关、精细 / 旧版模式、默认速度与能量（蒸汽）倍率、单机安装上限、最大越级数都在 `mekatier-startup.toml` 里；支持 Configured / Another Config Manager 游戏内编辑。
+- **数据驱动**：配方等级只需在配方 JSON 里加可选字段；增压升级的倍率、越级数与安装上限可用数据包 `mekatier/pressure_upgrades.json` 按等级覆盖，`/reload` 生效并自动同步客户端。
+- **可选依赖、即插即用**：唯一硬依赖是 Mekanism；KubeJS、JEI、Jade、Configured 及附加模组都没装时对应功能自动隐藏，不影响模组正常运行。
+- **广泛兼容**：覆盖所有带配方缓存的 Mekanism 机器与全部工厂，兼容 Mekanism Extras、Evolved Mekanism、Evolved Mekanism Extras、More Machine (MekMM)、Mekanism Sun 等附加模组。
+- **对原版与旧整合包零侵入**：不写 `requiredTier` 的配方行为与原来一致；等级值写错只会在日志打 warn，不会导致配方或世界加载失败。
+- **多人游戏友好**：配方等级表与增压升级数据由服务端同步给客户端，JEI 标签与悬停提示在多人游戏里也能正确显示。
+- **轻量高效**：等级按配方 ID 缓存，机器查找配方时只做位掩码判断；无机器上下文（如 JEI 浏览配方时）直接放行，不增加额外开销。
+
 ## 功能概览
 
 - **配方等级**：任意 Mekanism 配方（JSON / 数据包 / KubeJS / 附加模组）都可以可选地声明所需最低工厂等级；不写则保持原版行为（装了 Mekanism Steam Era 时默认变为蒸汽等级）。
