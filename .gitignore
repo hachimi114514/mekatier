@@ -12,3 +12,7 @@ libs/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Local preview images
+*_preview.png
+*_preview.gif
