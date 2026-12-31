@@ -1,0 +1,14 @@
+# Gradle
+.gradle/
+build/
+run/
+
+# Local compile-time dependency jars (third-party, not redistributed)
+libs/
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

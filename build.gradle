@@ -1,0 +1,85 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.137'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+neoForge {
+    version = project.neo_version
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    // Mekanism is only needed at compile time and as a normal mod at runtime.
+    compileOnly files("libs/Mekanism-1.21.1-${mekanism_version}.jar")
+    runtimeOnly files("libs/Mekanism-1.21.1-${mekanism_version}.jar")
+    // MixinExtras (bundled with NeoForge at runtime) for @WrapMethod / @WrapOperation.
+    compileOnly "io.github.llamalad7:mixinextras-neoforge:0.5.5"
+    // KubeJS is optional: only used to compile the optional plugin that is loaded when KubeJS is installed.
+    compileOnly files("libs/kubejs-neoforge-${kubejs_version}.jar")
+    compileOnly files("libs/rhino-${rhino_version}.jar")
+    // JEI is optional too: only used to compile the optional client-side recipe category decorator.
+    compileOnly files("libs/jei-1.21.1-neoforge-${jei_version}.jar")
+    // Jade API is optional: only used to compile the compatibility mixin for MekaJadeUpgrades' upgrade icons.
+    compileOnly files("libs/Jade-1.21.1-NeoForge-15.11.0.jar")
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    def expandProps = [
+            mod_id: mod_id,
+            mod_name: mod_name,
+            mod_version: mod_version,
+            mod_group_id: mod_group_id,
+            neo_version: neo_version
+    ]
+    inputs.properties expandProps
+    filesMatching(['META-INF/neoforge.mods.toml']) {
+        expand expandProps
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+    options.compilerArgs += ['-Xlint:deprecation']
+}
+
+jar {
+    manifest {
+        attributes([
+                'Specification-Title'     : mod_id,
+                'Specification-Vendor'    : 'mekatier',
+                'Specification-Version'   : '1',
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.version,
+                'Implementation-Vendor'   : 'mekatier'
+        ])
+    }
+}

@@ -1,0 +1,2 @@
+# KubeJS plugin entry point (only loaded when KubeJS itself is present).
+com.mekatier.compat.kubejs.MekatierKubeJSPlugin kubejs

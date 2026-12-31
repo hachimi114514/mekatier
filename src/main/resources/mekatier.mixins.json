@@ -1,0 +1,40 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.mekatier.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AbstractInputRecipeCacheInvoker",
+    "BaseInputCacheMixin",
+    "BasicInventorySlotMixin",
+    "DoubleInputRecipeCacheMixin",
+    "EitherSideInputRecipeCacheMixin",
+    "EvolvedAlloyingFactoryMixin",
+    "MekaJadeUpgradesMixin",
+    "MekanismRecipeMixin",
+    "MekanismUtilsMixin",
+    "MekmmChemicalToChemicalFactoryMixin",
+    "MekmmChemicalToItemFactoryMixin",
+    "MekmmItemToChemicalFactoryMixin",
+    "MekmmItemToItemAdvancedFactoryMixin",
+    "MekmmLiquifyingFactoryMixin",
+    "MekmmMoreMachineFactoryMixin",
+    "MekmmPressurizedReactingFactoryMixin",
+    "RecipeCacheLookupMonitorMixin",
+    "RecipeManagerMixin",
+    "RotaryInputRecipeCacheMixin",
+    "SingleInputRecipeCacheMixin",
+    "TileComponentUpgradeMixin",
+    "TileEntityFactoryMixin",
+    "TileEntityMekanismMixin",
+    "TripleInputRecipeCacheMixin",
+    "UpgradeEnumMixin",
+    "UpgradeInventorySlotMixin",
+    "UpgradeUtilsMixin"
+  ],
+  "client": [],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

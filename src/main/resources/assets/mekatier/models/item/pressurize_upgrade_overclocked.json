@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mekatier:item/pressurize_upgrade_overclocked"
+  }
+}

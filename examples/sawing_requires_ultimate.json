@@ -1,0 +1,12 @@
+{
+  "type": "mekanism:sawing",
+  "input": {
+    "count": 1,
+    "item": "minecraft:oak_log"
+  },
+  "main_output": {
+    "count": 6,
+    "id": "minecraft:oak_planks"
+  },
+  "requiredTier": "mekanism:ultimate"
+}
