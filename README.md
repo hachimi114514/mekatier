@@ -10,6 +10,10 @@
 - 所有等级一律写成 **`命名空间:关键字`**（比如 `"mekanism:basic"`）；数字和裸关键字（如 `"basic"`、`3`）**都不再接受**，写了会按无效值处理并在日志里打 warn。
 - **装了 Mekanism Steam Era 时**：不写 `requiredTier` 的默认配方改为 **蒸汽** 等级（`mekanism_steam_era:steam`，JEI 显示「蒸汽」，所有机器包括裸蒸汽机器都能跑）；原「无需」等级改显示为 **普通**（`mekanism:none`，悬停提示与其他等级一样是「最低所需工厂等级」），普通机器和工厂能跑，但裸蒸汽机器需要装**蒸汽增压升级**升到「普通」才能跑。
 
+## 📖 Wiki
+
+完整的使用文档（配方等级、KubeJS 用法、JEI 显示、增压升级、安装与构建、常见问题）见 GitHub Wiki：<https://github.com/hachimi114514/mekatier/wiki> 。Wiki 的 Markdown 源文件也存放在本仓库的 [`wiki/`](wiki) 目录中。
+
 ## ⚠️ 开源与 AI 生成声明
 
 - **开源协议**：本项目以 [MIT License](LICENSE) 开源。
